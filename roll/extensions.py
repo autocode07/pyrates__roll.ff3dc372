@@ -23,22 +23,8 @@ def cors(app, origin='*', methods=None, headers=None):
 
 
 def logger(app, level=logging.DEBUG, handler=None):
-
-    logger = logging.getLogger('roll')
-    logger.setLevel(level)
-    handler = handler or logging.StreamHandler()
-
-    @app.listen('request')
-    async def log_request(request, response):
-        logger.info('%s %s', request.method, request.url.decode())
-
-    @app.listen('startup')
-    async def startup():
-        logger.addHandler(handler)
-
-    @app.listen('shutdown')
-    async def shutdown():
-        logger.removeHandler(handler)
+    """TODO: Implement this function"""
+    pass
 
 
 def options(app):

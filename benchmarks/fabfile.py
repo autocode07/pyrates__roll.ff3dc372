@@ -22,18 +22,8 @@ def sudo_put(ctx, local, remote, chown=None):
 
 
 def put_dir(ctx, local, remote):
-    exclude = ['/.', '__pycache__', '.egg-info', '/tests']
-    local = Path(local)
-    remote = Path(remote)
-    for path in local.rglob('*'):
-        relative_path = path.relative_to(local)
-        if any(pattern in str(path) for pattern in exclude):
-            continue
-        if path.is_dir():
-            as_bench(ctx, 'mkdir -p {}'.format(remote / relative_path))
-        else:
-            sudo_put(ctx, path, str(remote / relative_path),
-                     chown='bench:users')
+    """TODO: Implement this function"""
+    pass
 
 
 @task

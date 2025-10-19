@@ -83,6 +83,7 @@ class Query(dict):
             "Wrong boolean value for '{}={}'".format(key, self.get(key)))
 
     def int(self, key: str, default=...):
+        """TODO: Implement this function"""
         try:
             return int(self.get(key, default))
         except ValueError:
@@ -160,15 +161,8 @@ class Protocol(asyncio.Protocol):
         self.parser = self.RequestParser(self)
 
     def data_received(self, data: bytes):
-        try:
-            self.parser.feed_data(data)
-        except HttpParserError:
-            # If the parsing failed before on_message_begin, we don't have a
-            # response.
-            self.response = Response()
-            self.response.status = HTTPStatus.BAD_REQUEST
-            self.response.body = b'Unparsable request'
-            self.write()
+        """TODO: Implement this function"""
+        pass
 
     def connection_made(self, transport):
         self.writer = transport
