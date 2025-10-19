@@ -196,7 +196,7 @@ class Protocol(asyncio.Protocol):
     def on_message_complete(self):
         self.request.method = self.parser.get_method().decode().upper()
         task = self.app.loop.create_task(self.app(self.request, self.response))
-        task.add_done_callback(self.write)
+        task.add_done_callback(lambda task: self.write())
 
     # May or may not have "future" as arg.
     def write(self, *args):
