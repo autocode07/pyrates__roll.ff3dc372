@@ -160,15 +160,8 @@ class Protocol(asyncio.Protocol):
         self.parser = self.RequestParser(self)
 
     def data_received(self, data: bytes):
-        try:
-            self.parser.feed_data(data)
-        except HttpParserError:
-            # If the parsing failed before on_message_begin, we don't have a
-            # response.
-            self.response = Response()
-            self.response.status = HTTPStatus.BAD_REQUEST
-            self.response.body = b'Unparsable request'
-            self.write()
+        """TODO: Implement this function"""
+        self.parser.feed_data(data)
 
     def connection_made(self, transport):
         self.writer = transport
